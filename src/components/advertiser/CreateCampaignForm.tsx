@@ -56,6 +56,7 @@ import {
 } from "lucide-react";
 import { setCampaignVisibility } from "../../lib/campaignAccess";
 import { publishCampaignPolicy } from "../../lib/applicationsApi";
+import { useProtocolPaused } from "../shared/MaintenanceBanner";
 import { SUPPORTED_ESCROW_ASSETS } from "../../config/stellar";
 import type { SupportedEscrowAssetCode } from "../../config/stellar";
 import { LandingVariantConfig } from "./LandingVariantConfig";
@@ -147,6 +148,7 @@ export const CreateCampaignForm = () => {
   );
   const { showNotification } = useNotification();
   const { hasCapability, currentRole } = useOrganization();
+  const protocolPaused = useProtocolPaused();
   const canCreateCampaign = hasCapability("campaign:create");
 
   // Numeric calculations
@@ -1396,7 +1398,7 @@ export const CreateCampaignForm = () => {
                       loading={isExecuting}
                       cooldown
                       disabled={
-                        isExecuting || !canCreateCampaign || isReserveBlocked || isLiveBlocked
+                        isExecuting || !canCreateCampaign || isReserveBlocked || isLiveBlocked || protocolPaused
                       }
                       title={
                         exceedsSpendable
@@ -1453,7 +1455,7 @@ export const CreateCampaignForm = () => {
                     loading={isExecuting}
                     cooldown
                     disabled={
-                      isExecuting || !canCreateCampaign || isReserveBlocked || isLiveBlocked
+                      isExecuting || !canCreateCampaign || isReserveBlocked || isLiveBlocked || protocolPaused
                     }
                     title={
                       exceedsSpendable
